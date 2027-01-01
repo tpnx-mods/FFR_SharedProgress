@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/tpnx-mods/FFR_SharedProgress/compare/v1.0.2...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* optionally share the synchro mastery of each vision on its own ([#11](https://github.com/tpnx-mods/FFR_SharedProgress/issues/11)) ([601aa54](https://github.com/tpnx-mods/FFR_SharedProgress/commit/601aa54fc8efc9a7f5eee1443be8eaafe8201f5e))
+
 ## [1.0.2](https://github.com/tpnx/FFR_SharedProgress/compare/v1.0.1...v1.0.2) (2026-12-05)
 
 
