@@ -1,8 +1,8 @@
 # FFR_SharedProgress
 
-![FFR_SharedProgress](https://raw.githubusercontent.com/tpnx/FFR_SharedProgress/main/docs/banner.jpg)
+![FFR_SharedProgress](https://raw.githubusercontent.com/tpnx-mods/FFR_SharedProgress/main/docs/banner.jpg)
 
-**[Download on Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/385)** · [GitHub releases](https://github.com/tpnx/FFR_SharedProgress/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
+**[Download on Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/385)** · [GitHub releases](https://github.com/tpnx-mods/FFR_SharedProgress/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
 
 Shared levels and vision synchro mastery for **FINAL FANTASY RESONANCE**, as a [MogHub](https://github.com/jesus-seijas-sp/ffr-moghub) plugin.
 
@@ -37,12 +37,12 @@ Install UE4SS and MogHub first, as their own instructions describe.
 
 ### With Vortex
 
-1. Download the mod from [Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/385) or `FFR_SharedProgress-<version>.zip` from the [latest release](https://github.com/tpnx/FFR_SharedProgress/releases/latest).
+1. Download the mod from [Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/385) or `FFR_SharedProgress-<version>.zip` from the [latest release](https://github.com/tpnx-mods/FFR_SharedProgress/releases/latest).
 2. Install it in Vortex and deploy.
 
 ### Manual
 
-1. Download `FFR_SharedProgress-<version>.zip` from the [latest release](https://github.com/tpnx/FFR_SharedProgress/releases/latest).
+1. Download `FFR_SharedProgress-<version>.zip` from the [latest release](https://github.com/tpnx-mods/FFR_SharedProgress/releases/latest).
 2. Extract it into your `FINAL FANTASY RESONANCE` game folder (the zip already contains the path `FFRS\Binaries\Win64\ue4ss\Mods\`).
 
 Start the game. The plugin appears under **Mods** in the main menu.
