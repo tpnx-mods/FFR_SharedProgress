@@ -16,6 +16,22 @@ No character falls behind. Every character who has joined catches up to the leve
 |---|---|---|
 | **Share EXP** | Every character who has joined (including those who have left for now or for good) gets the level of the furthest one, plus the same share of the bar to the next level. Characters who have not joined yet are left alone. | On |
 | **Share vision synchro** | Every vision you own, with every character, gets the highest synchro mastery points of any vision/character pair, capped at each vision's maximum. | On |
+| **Keep visions separate** | Only with Share vision synchro: characters catch up with each other vision by vision, instead of every vision rising to the best one. See the example below. | Off |
+
+### Keep visions separate
+
+Synchro points belong to a vision and a character together. Say character A has 300 points with Ifrit and character B has 700 with Shiva (example numbers):
+
+| | Ifrit: A / B | Shiva: A / B |
+|---|---|---|
+| Before | 300 / 20 | 0 / 700 |
+| Setting off (default) | 700 / 700 | 700 / 700 |
+| Setting on | 300 / 300 | 700 / 700 |
+
+- **Off:** the single highest value counts everywhere. Training one vision raises all of them.
+- **On:** every vision has its own highest value. Characters still share it, but each vision has to be trained on its own (with any character).
+
+Turning the setting on later does not lower values that were already raised.
 
 - Values only ever go up. Nothing is lowered.
 - Changes happen **after each battle** (once you are back on the map) and **after a save is loaded**, never during a battle, an encounter or a loading screen.
