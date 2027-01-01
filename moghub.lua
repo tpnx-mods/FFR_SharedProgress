@@ -29,7 +29,7 @@ local cfg = mod:settings{
     { key = "Synchro", label = "Share vision synchro", type = "toggle", default = true,
       help = "After each battle and on loading, every vision's synchro mastery is raised for every character to the highest points of any vision. Stays in the save." },
     { key = "PerVision", label = "Keep visions separate", type = "toggle", default = false,
-      help = "Only with Share vision synchro. On: each vision is shared between the characters with its own highest points. Off: every vision gets the highest points of any vision." },
+      help = 'Example: A has 300 points on Ifrit, B has 700 on Shiva. Off: both get 700 on both visions. On: both get 300 on Ifrit and 700 on Shiva. Needs "Share vision synchro".' },
 }
 
 -- eUnitJoinStatus values that count: Join, Leave, TemporalLeave (NotJoin and Lost do not)
