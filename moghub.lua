@@ -4,7 +4,8 @@
     EXP: every character who has joined (join status Join, TemporalLeave or Leave; not the ones still to come) is
     raised to the level and level-bar share of the furthest one. Synchro: every owned vision, with every such
     character, is raised to the highest synchro mastery points of any of them (capped at each vision's maximum;
-    visions with a steeper curve can show a lower rank for the same points). Values only ever go up;
+    visions with a steeper curve can show a lower rank for the same points). With "per vision" on, each vision
+    is shared between the characters with its own highest points instead. Values only ever go up;
     the change is written into the save the next time the game saves. Awakening (item upgrades 0..3) is left alone.
 
     WHEN: after each battle and after a save is loaded, never during a battle, an encounter or a loading screen.
@@ -27,6 +28,8 @@ local cfg = mod:settings{
       help = "After each battle and on loading, every character who has joined is raised to the level of the furthest one. Stays in the save." },
     { key = "Synchro", label = "Share vision synchro", type = "toggle", default = true,
       help = "After each battle and on loading, every vision's synchro mastery is raised for every character to the highest points of any vision. Stays in the save." },
+    { key = "PerVision", label = "Synchro per vision", type = "toggle", default = false,
+      help = "Only with Share vision synchro. On: each vision is shared between the characters with its own highest points. Off: every vision gets the highest points of any vision." },
 }
 
 -- eUnitJoinStatus values that count: Join, Leave, TemporalLeave (NotJoin and Lost do not)
@@ -130,15 +133,16 @@ end
 local SYNCHRO = 1   -- eVisionMasteryType
 
 local function shareSynchro(units)
-    -- the highest points of any owned vision with any character
-    local owned, points, best = {}, {}, 0
+    -- the highest points of each owned vision with any character, and of all of them
+    local owned, points, peak, best = {}, {}, {}, 0
     for _, vid in ipairs(visionIds()) do
         if call("CPP_BFL_Vision", "HasVision", vid) == true then
             owned[#owned + 1] = vid
-            points[vid] = {}
+            points[vid], peak[vid] = {}, 0
             for _, u in ipairs(units) do
                 local p = tonumber(call("CPP_BFL_Vision", "GetSynchroMasteryPoint", vid, u.id)) or -1
                 points[vid][u.id] = p
+                if p > peak[vid] then peak[vid] = p end
                 if p > best then best = p end
             end
         end
@@ -147,7 +151,8 @@ local function shareSynchro(units)
     local raised = 0
     for _, vid in ipairs(owned) do
         local cap = tonumber(call("CPP_BFL_Vision", "GetMaxMasteryPoint", vid, SYNCHRO))
-        local target = (cap and cap > 0) and math.min(best, cap) or best
+        local wanted = cfg.PerVision and peak[vid] or best
+        local target = (cap and cap > 0) and math.min(wanted, cap) or wanted
         for _, u in ipairs(units) do
             local p = points[vid][u.id]
             if p >= 0 and p < target and call("CPP_BFL_Vision", "SetSynchroMasteryPoint", vid, u.id, target) == true then
@@ -156,7 +161,9 @@ local function shareSynchro(units)
             end
         end
     end
-    if raised > 0 then mod:log("synchro: %d value(s) raised to %d", raised, best) end
+    if raised > 0 then
+        mod:log("synchro: %d value(s) raised (%s)", raised, cfg.PerVision and "per vision" or ("up to " .. best))
+    end
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -199,7 +206,8 @@ end
 
 mod:on("saveLoaded", function() syncSoon(2000) end)
 mod:on("battleEnd", function() syncSoon(2000) end)
-cfg:onChange(function(_, value) if value then syncSoon(500) end end)
+-- switching "per vision" off raises values too
+cfg:onChange(function(key, value) if value or key == "PerVision" then syncSoon(500) end end)
 mod:onToggle(function(on) if on then syncSoon(500) end end)
 
 mod:log("v%s ready: EXP %s, synchro %s", mod.version, tostring(cfg.Exp), tostring(cfg.Synchro))
